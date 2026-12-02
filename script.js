@@ -65,8 +65,9 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+const WEBSITE_URL = "https://djprayas.github.io/wedding-invite/";
 function shareText() {
-  return `॥ नमो बुद्धाय ॥\n${INVITATION.groom} आणि ${INVITATION.bride} यांच्या शुभविवाहाचे सस्नेह निमंत्रण.\nतारीख: ${INVITATION.dateText}\nवेळ: ${INVITATION.timeText}\nस्थळ: ${INVITATION.venue}, ${INVITATION.address}\n\nआपण सहकुटुंब उपस्थित राहून शुभाशीर्वाद द्यावेत, ही नम्र विनंती.\n${location.href}`;
+  return `॥ नमो बुद्धाय ॥\n${INVITATION.groom} आणि ${INVITATION.bride} यांच्या शुभविवाहाचे सस्नेह निमंत्रण (${INVITATION.dateText}).\nनिमंत्रण पाहण्यासाठी खालील लिंक उघडा:\n${WEBSITE_URL}`;
 }
 $("shareBtn").addEventListener("click", async () => {
   const text = shareText();
@@ -79,7 +80,7 @@ $("shareBtn").addEventListener("click", async () => {
 });
 $("copyBtn").addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(WEBSITE_URL);
     $("shareStatus").textContent = "लिंक कॉपी झाली आहे.";
   } catch {
     $("shareStatus").textContent = "लिंक कॉपी करण्यासाठी ब्राउझरमधील पत्ता निवडा.";
